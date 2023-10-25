@@ -51,4 +51,14 @@ protected override void Draw(GameTime gameTime)
 Think of these last two calls in the same way as MonoGame's `_spriteBatch.Begin` and `_spriteBatch.End` All of our actual drawing of Dear ImGui's elements will happen between these two lines.
 
 # Add a test tool
+Now we're ready to add our actual functional and informative elements to the Gui so we can do things. Our first tool will be very simple. Add the following two lines **between** `GuiRenderer.BeforeLayout` and `GuiRenderer.AfterLayout`:
+```csharp
+ImGui.Begin("My First Tool");
+
+ImGui.End();
+```
+With those two lines, you should now be able to run the game and have a simple window that can be moved, resized and minimised as follows:
+
+![ImGuiTest_KopG73rjbY](https://github.com/Mezo-hx/MonoGame.ImGuiNet/assets/14282301/61c03946-dcc9-4ccd-ba28-9e4ad516f883)
+
 # Populate the tool
