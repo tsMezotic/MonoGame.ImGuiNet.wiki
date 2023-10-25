@@ -32,4 +32,4 @@ Finally select the checkbox that should appear in the entry for MonoGame.ImgGuiN
 
 ![mgdimgui7](https://github.com/Mezo-hx/MonoGame.ImGuiNet/assets/14282301/2d164290-2094-4484-82f9-a6f82c8eb7cc)
 
-At last we’re [ready to code]!
+At last we’re [ready to code](SampleImplementation)!
