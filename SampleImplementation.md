@@ -66,7 +66,7 @@ With those two lines, you should now be able to run the game and have a simple w
 
 We will first add a menu and simple method of "closing" the tool.
 
-To do so, you will need to create a new `private bool _toolActive;` to Game1.cs's class variables and initialise it to true. Then modify the code **inside** `GuiRenderer.BeforeLayout` and `GuiRenderer.AfterLayout` as follows:
+To do so, you will need to add a new `private bool _toolActive;` to Game1.cs's class variables and initialise it to true. Then modify the code **inside** `GuiRenderer.BeforeLayout` and `GuiRenderer.AfterLayout` as follows:
 ```csharp
 if (_toolActive)
 {
@@ -85,3 +85,43 @@ if (_toolActive)
     ImGui.End();
 }
 ```
+The resulting tool should now have a menu bar with three options and a exit button. The exit button and the "Close" option on the File menu should close the tool (but there is currently no way to re-open it without restarting the game!)
+
+**Now for "the rest of the owl".**
+
+Note that, in it's current state, there seems to be noticable friction between the ImguiNet's use of `System.Numerics` and MonoGame's native types such as Vector4 and Color so the following code is a bit clunky but it _does_ work.
+
+Firstly, you will need to add `System.Numerics.Vector4 _colorV4;` to Game1.cs's class variables. Then in Initialise set it as follows:
+```csharp
+_colorV4 = Color.CornflowerBlue.ToVector4().ToNumerics();
+```
+And then change the call to `GraphicsDevice.Clear` at the start of Game1.cs's Draw method as follows:
+```csharp
+GraphicsDevice.Clear(new Color(_colorV4));
+```
+
+Then add the following code just before the call to `ImGui.End()` but after the if statement controlling the menu bar: 
+```csharp
+// Edit a color stored as 4 floats
+ImGui.ColorEdit4("Color", ref _colorV4);
+
+// Generate samples and plot them
+var samples = new float[100];
+for (var n = 0; n < samples.Length; n++)
+    samples[n] = (float) Math.Sin(n * 0.2f + ImGui.GetTime() * 1.5f);
+ImGui.PlotLines("Samples", ref samples[0], 100);
+
+// Display contents in a scrolling region
+ImGui.TextColored(new Vector4(1, 1, 0, 1).ToNumerics(), "Important Stuff");
+ImGui.BeginChild("Scrolling", new System.Numerics.Vector2(0), true);
+    for (var n = 0; n < 50; n++)
+        ImGui.Text($"{n:0000}: Some text");
+ImGui.EndChild();
+```
+
+Running the game now, should show the full demo tool as follows:
+
+![BenchmarkingTest_7TL8m6X5qZ](https://github.com/Mezo-hx/MonoGame.ImGuiNet/assets/14282301/9070d030-a181-46af-b55c-149c5bd91906)
+
+
+
