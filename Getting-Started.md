@@ -3,5 +3,5 @@ For this example, we will demonstrate downloading and including Monogame.ImGuiNe
 ![mgdimgui0](https://github.com/Mezo-hx/MonoGame.ImGuiNet/assets/14282301/0c5d4265-9456-49e3-92f7-49bab64e1082)
 
 There are two stages as follows:
-1. [Project Setup]
-2. [Implementation]
+1. [[Project Setup]]
+2. [[Implementation]]
