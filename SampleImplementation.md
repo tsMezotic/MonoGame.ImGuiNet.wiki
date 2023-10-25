@@ -62,3 +62,26 @@ With those two lines, you should now be able to run the game and have a simple w
 ![ImGuiTest_KopG73rjbY](https://github.com/Mezo-hx/MonoGame.ImGuiNet/assets/14282301/61c03946-dcc9-4ccd-ba28-9e4ad516f883)
 
 # Populate the tool
+`ImGui.Begin` and `ImGui.End` can also be thought of in a similar manner to MonoGame's `_spriteBatch.Begin` and `_spriteBatch.End` - but everything inside them will "belong to that specific tool.
+
+We will first add a menu and simple method of "closing" the tool.
+
+To do so, you will need to create a new `private bool _toolActive;` to Game1.cs's class variables and initialise it to true. Then modify the code **inside** `GuiRenderer.BeforeLayout` and `GuiRenderer.AfterLayout` as follows:
+```csharp
+if (_toolActive)
+{
+    ImGui.Begin("My First Tool", ref _toolActive, ImGuiWindowFlags.MenuBar);
+    if (ImGui.BeginMenuBar())
+    {
+        if (ImGui.BeginMenu("File"))
+        {
+            if (ImGui.MenuItem("Open..", "Ctrl+O")) { /* Do stuff */ }
+            if (ImGui.MenuItem("Save", "Ctrl+S")) { /* Do stuff */ }
+            if (ImGui.MenuItem("Close", "Ctrl+W")) { _toolActive = false; }
+            ImGui.EndMenu();
+        }
+        ImGui.EndMenuBar();
+    }
+    ImGui.End();
+}
+```
