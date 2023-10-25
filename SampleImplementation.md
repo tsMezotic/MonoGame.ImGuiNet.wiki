@@ -7,7 +7,8 @@ First, we must add the following 4 sections of code to the basic Game1.cs.
 
 1. Declare a new variable for the ImgGuiRenderer to the class variables of Game1.cs:
 ```csharp
-public static ImGuiRenderer GuiRenderer;```
+public static ImGuiRenderer GuiRenderer;
+```
 
 # Add a test tool
 # Populate the tool
