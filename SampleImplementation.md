@@ -42,16 +42,16 @@ protected override void Draw(GameTime gameTime)
 
     base.Draw(gameTime);
 
-    GuiRenderer.BeforeLayout(gameTime);
+    GuiRenderer.BeginLayout(gameTime);
 
-    GuiRenderer.AfterLayout();
+    GuiRenderer.EndLayout();
 }
 ```
 
 Think of these last two calls in the same way as MonoGame's `_spriteBatch.Begin` and `_spriteBatch.End` All of our actual drawing of Dear ImGui's elements will happen between these two lines.
 
 # Add a test tool
-Now we're ready to add our actual functional and informative elements to the Gui so we can do things. Our first tool will be very simple. Add the following two lines **between** `GuiRenderer.BeforeLayout` and `GuiRenderer.AfterLayout`:
+Now we're ready to add our actual functional and informative elements to the Gui so we can do things. Our first tool will be very simple. Add the following two lines **between** `GuiRenderer.BeginLayout` and `GuiRenderer.EndLayout`:
 ```csharp
 ImGui.Begin("My First Tool");
 
@@ -66,7 +66,7 @@ With those two lines, you should now be able to run the game and have a simple w
 
 We will first add a menu and simple method of "closing" the tool.
 
-To do so, you will need to add a new `private bool _toolActive;` to Game1.cs's class variables and initialise it to true. Then modify the code **inside** `GuiRenderer.BeforeLayout` and `GuiRenderer.AfterLayout` as follows:
+To do so, you will need to add a new `private bool _toolActive;` to Game1.cs's class variables and initialise it to true. Then modify the code **inside** `GuiRenderer.BeginLayout` and `GuiRenderer.EndLayout` as follows:
 ```csharp
 if (_toolActive)
 {
@@ -181,7 +181,7 @@ public class Game1 : Game
 
         base.Draw(gameTime);
 
-        GuiRenderer.BeforeLayout(gameTime);
+        GuiRenderer.BeginLayout(gameTime);
 
         if (_toolActive)
         {
@@ -216,7 +216,7 @@ public class Game1 : Game
             ImGui.End();
         }
 
-        GuiRenderer.AfterLayout();
+        GuiRenderer.EndLayout();
     }
 }
 ```
